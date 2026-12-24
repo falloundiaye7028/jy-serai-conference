@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>J'y serai – Grande Conférence</title>
+<meta name="description" content="Ajoutez votre photo et partagez votre visuel. Vendredi 1er janvier 2027, à partir de 21h."><link rel="canonical" href="https://falloundiaye7028.github.io/jy-serai-conference/"><link rel="icon" href="icon.png">
+<meta property="og:type" content="website"><meta property="og:url" content="https://falloundiaye7028.github.io/jy-serai-conference/"><meta property="og:title" content="J’y serai – Grande Conférence"><meta property="og:description" content="Ajoutez votre photo et partagez votre visuel. Vendredi 1er janvier 2027, à partir de 21h."><meta property="og:image" content="https://falloundiaye7028.github.io/jy-serai-conference/partage.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<style>@font-face{font-family:Cinzel;font-weight:800;src:url(cinzel.woff2)}@font-face{font-family:Inter;font-weight:500;src:url(inter500.woff2)}@font-face{font-family:Inter;font-weight:700;src:url(inter700.woff2)}</style>
+<style>
+:root{color-scheme:dark;--bg:#241505;--deep:#0e0804;--gold:#f0c566;--ink:#fff6e0;--red:#b51d28}
+html{background:var(--deep)}*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(circle at 50% 0,#8a5d16,var(--bg) 46%,var(--deep)) fixed;color:var(--ink);font:500 17px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Cinzel,Georgia,serif;line-height:1.05;margin:0;text-wrap:balance}
+button,.btn{font:700 17px/1.2 Inter,system-ui,sans-serif;min-height:52px;padding:14px 22px;border-radius:12px;border:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+:focus-visible,input:focus-visible+.btn{outline:3px solid #fff;outline-offset:3px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+main{max-width:980px;margin:auto;padding:26px 16px 48px;display:grid;gap:26px}
+header{text-align:center}h1{font-size:clamp(34px,9vw,52px);color:var(--gold)}header p{margin:8px auto 0;max-width:34em}
+@media(min-width:820px){main{grid-template-columns:minmax(0,440px) minmax(0,1fr);column-gap:44px;align-items:start}header{grid-column:2;text-align:left}header p{margin-left:0}.stage{grid-row:1/4;grid-column:1}.panel{grid-column:2}}
+.stage{position:relative;width:100%;max-width:440px;margin:auto}
+canvas{display:block;width:100%;height:auto;border-radius:14px;box-shadow:0 20px 50px #0009}
+#arch{position:absolute;touch-action:none;cursor:grab;background:none;border:0;padding:0;border-radius:45% 45% 0 0;min-height:0}
+.panel{display:grid;gap:16px}
+.main{background:linear-gradient(#ffeaae,#dda63f);color:#3a0508;width:100%}
+.alt{background:#0000;color:var(--ink);border:2px solid #f0c56688}
+.fmt{display:grid;grid-template-columns:1fr 1fr;gap:10px;border:0;padding:0;margin:0}.fmt legend{padding:0 0 8px}
+.fmt input,#file{position:absolute;opacity:0;width:1px;height:1px}
+.fmt input:checked+.btn{background:var(--red);border-color:var(--red);color:#fff}
+.fmt .btn{padding:12px 8px;font-size:16px}
+.zoom{display:grid;gap:6px}input[type=range]{width:100%;height:44px;accent-color:var(--gold);margin:0}
+.note{font-size:15px;color:#ead9b3;margin:0}
+#err{background:var(--red);border-radius:10px;padding:12px 16px;margin:0}
+#res{grid-column:1/-1;background:var(--deep);border:2px solid var(--gold);border-radius:18px;padding:24px 18px;text-align:center;display:grid;gap:16px;justify-items:center}
+#res h2{color:var(--gold);font-size:30px}#res img{width:100%;max-width:400px;border-radius:12px;-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto}
+#res p{margin:0;max-width:32em}
+</style>
+<main>
+<header><h1>J’y serai</h1><p>Mettez votre photo sur l’affiche de la Grande Conférence et partagez-la. Vendredi 1<sup>er</sup> janvier 2027, à partir de 21h.</p></header>
+<div class="stage"><canvas id="cv" width="1080" height="1350" role="img" aria-label="Aperçu de votre visuel J’y serai"></canvas><button id="arch" type="button" aria-label="Choisir ou déplacer votre photo"></button></div>
+<section class="panel" aria-label="Réglages">
+<div><input id="file" type="file" accept="image/*"><label class="btn main" for="file" id="pick">Choisir ma photo</label></div>
+<p id="err" role="alert" hidden></p>
+<div class="zoom" id="zm" hidden><label for="zoom">Taille de la photo</label><input id="zoom" type="range" min="50" max="300" value="100"><p class="note">Glissez la photo dans l’arche pour bien placer le visage.</p></div>
+<fieldset class="fmt"><legend>Format</legend><span><input type="radio" name="f" id="f45" checked><label class="btn alt" for="f45" style="width:100%">Publication</label></span><span><input type="radio" name="f" id="f916"><label class="btn alt" for="f916" style="width:100%">Statut, TikTok</label></span></fieldset>
+<button id="go" class="main" type="button" hidden>Créer mon visuel</button>
+<p class="note">Votre photo reste sur votre téléphone. Elle n’est envoyée nulle part.</p>
+</section>
+<section id="res" hidden tabindex="-1"><h2>Votre visuel est prêt</h2><p id="how"></p><img id="out" alt="Votre visuel J’y serai terminé"><button id="save" class="main" type="button">Télécharger</button><button id="share" class="alt" type="button" hidden>Partager</button></section>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i),cv=$('cv'),c=cv.getContext('2d');
+// zones de l'arche dans chaque cadre (px)
+const F={f45:{src:'cadre-45.webp',h:1350,a:[26,204,334,690]},f916:{src:'cadre-916.webp',h:1920,a:[26,328,334,790]}};
+let S={f:'f45',z:1,x:0,y:0,pic:null},pic=null;
+const load=s=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=s});
+for(const k in F)F[k].ready=load(F[k].src).then(i=>{F[k].img=i;draw()}).catch(()=>fail('Le cadre ne s’est pas chargé. Rechargez la page.'));
+const fail=t=>{$('err').textContent=t;$('err').hidden=!t};
+function box(){const[l,t,w,h]=F[S.f].a,k=Math.max(w/pic.width,h/pic.height)*S.z;return{w:pic.width*k,h:pic.height*k,l:l+w/2-pic.width*k/2+S.x,t:t+h/2-pic.height*k/2+S.y}}
+function clamp(){const[l,t,w,h]=F[S.f].a,b=box(),mx=(b.w+w)/2-60,my=(b.h+h)/2-60;S.x=Math.max(-mx,Math.min(mx,S.x));S.y=Math.max(-my,Math.min(my,S.y))}
+function draw(){
+  const f=F[S.f],[l,t,w,h]=f.a;if(cv.height!==f.h)cv.height=f.h;
+  c.clearRect(0,0,1080,f.h);c.fillStyle='#0e0804';c.fillRect(0,0,1080,f.h);c.fillStyle='#d9c08a';c.fillRect(l-8,t-8,w+16,h+8);
+  if(pic){const b=box();c.save();c.beginPath();c.rect(l-10,t-10,w+20,h+10);c.clip();c.drawImage(pic,b.l,b.t,b.w,b.h);c.restore()}
+  else{c.fillStyle='#a8823c';c.beginPath();c.arc(l+w/2,t+h*.42,62,0,7);c.fill();c.beginPath();c.ellipse(l+w/2,t+h*.98,130,250,0,0,7);c.fill();c.fillStyle='#4a2f08';c.font='700 34px Inter,sans-serif';c.textAlign='center';c.fillText('Touchez ici',l+w/2,t+h*.22);c.fillText('votre photo',l+w/2,t+h*.22+42)}
+  if(f.img)c.drawImage(f.img,0,0,1080,f.h);
+  Object.assign($('arch').style,{left:l/10.8+'%',width:w/10.8+'%',top:t/f.h*100+'%',height:(h-40)/f.h*100+'%'});
+}
+function show(){const p=!!pic;$('zm').hidden=$('go').hidden=!p;$('pick').textContent=p?'Changer de photo':'Choisir ma photo';$('pick').className='btn '+(p?'alt':'main');$('pick').style.width='100%';$('zoom').value=S.z*100;$(S.f).checked=true;draw()}
+const stale=()=>{$('res').hidden=true};
+$('file').addEventListener('change',async e=>{
+  const file=e.target.files[0];e.target.value='';if(!file)return;fail('');const u=URL.createObjectURL(file);
+  try{const i=await load(u),k=Math.min(1,1700/Math.max(i.naturalWidth,i.naturalHeight)),q=document.createElement('canvas');q.width=Math.round(i.naturalWidth*k);q.height=Math.round(i.naturalHeight*k);const g=q.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,q.width,q.height);g.drawImage(i,0,0,q.width,q.height);pic=q;S={...S,z:1,x:0,y:0,pic:null};stale();show()}
+  catch(_){fail('Cette photo ne s’ouvre pas. Essayez une photo JPG ou PNG, ou une capture d’écran de la photo.')}
+  finally{URL.revokeObjectURL(u)}
+});
+for(const k in F)$(k).addEventListener('change',()=>{S.f=k;if(pic)clamp();stale();draw()});
+$('zoom').addEventListener('input',e=>{S.z=e.target.value/100;clamp();stale();draw()});
+// glisser a un doigt, zoomer a deux doigts
+const P=new Map();let moved=0,gap=0;const A=$('arch');
+A.addEventListener('pointerdown',e=>{try{A.setPointerCapture(e.pointerId)}catch(_){}P.set(e.pointerId,[e.clientX,e.clientY]);if(P.size===1)moved=0;gap=0});
+A.addEventListener('pointermove',e=>{const o=P.get(e.pointerId);if(!o||!pic)return;const r=1080/cv.clientWidth,dx=e.clientX-o[0],dy=e.clientY-o[1];P.set(e.pointerId,[e.clientX,e.clientY]);moved+=Math.abs(dx)+Math.abs(dy);
+  if(P.size===1){S.x+=dx*r;S.y+=dy*r}else{const[a,b]=[...P.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(gap)S.z=Math.max(.5,Math.min(3,S.z*d/gap));gap=d;S.x+=dx*r/2;S.y+=dy*r/2;$('zoom').value=S.z*100}
+  clamp();stale();draw()});
+for(const n of['pointerup','pointercancel'])A.addEventListener(n,e=>{P.delete(e.pointerId);gap=0});
+A.addEventListener('click',()=>{if(!pic)$('file').click()});
+A.addEventListener('keydown',e=>{const d={ArrowLeft:[-12,0],ArrowRight:[12,0],ArrowUp:[0,-12],ArrowDown:[0,12]}[e.key];if(!d||!pic)return;e.preventDefault();S.x+=d[0];S.y+=d[1];clamp();stale();draw()});
+const NM=()=>S.f==='f45'?'Jy-serai-publication.jpg':'Jy-serai-statut.jpg';let out=null;
+const canShare=(()=>{try{return!!navigator.canShare?.({files:[new File(['x'],'x.jpg',{type:'image/jpeg'})]})}catch(_){return false}})();
+$('share').hidden=!canShare;$('how').textContent=canShare?'Enregistrez-le, ou partagez-le sur WhatsApp, Facebook, TikTok.':'Enregistrez-le, puis partagez-le.';
+$('go').addEventListener('click',async()=>{await F[S.f].ready;if(!F[S.f].img)return;draw();out=await new Promise(r=>cv.toBlob(r,'image/jpeg',.93));if($('out').src)URL.revokeObjectURL($('out').src);$('out').src=URL.createObjectURL(out);$('res').hidden=false;await $('out').decode().catch(()=>{});$('res').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});$('res').focus({preventScroll:true})});
+$('save').addEventListener('click',()=>{const l=document.createElement('a');l.href=$('out').src;l.download=NM();document.body.append(l);l.click();l.remove()});
+$('share').addEventListener('click',async()=>{try{await navigator.share({files:[new File([out],NM(),{type:'image/jpeg'})]})}catch(e){if(e.name!=='AbortError')$('how').textContent='Le partage n’a pas marché. Touchez « Télécharger », ou gardez le doigt appuyé sur l’image.'}});
+show();document.fonts?.ready.then(draw);
+}
+</script></body></html>
