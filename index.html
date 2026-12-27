@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>J'y serai – Grande Conférence</title>
-<meta name="description" content="Ajoutez votre photo et partagez votre visuel. Vendredi 1er janvier 2027, à partir de 21h."><link rel="canonical" href="https://falloundiaye7028.github.io/jy-serai-conference/"><link rel="icon" href="icon.png">
-<meta property="og:type" content="website"><meta property="og:url" content="https://falloundiaye7028.github.io/jy-serai-conference/"><meta property="og:title" content="J’y serai – Grande Conférence"><meta property="og:description" content="Ajoutez votre photo et partagez votre visuel. Vendredi 1er janvier 2027, à partir de 21h."><meta property="og:image" content="https://falloundiaye7028.github.io/jy-serai-conference/partage.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Ajoutez votre photo et partagez votre visuel. Dimanche 3 janvier 2027, à partir de 21h."><link rel="canonical" href="https://falloundiaye7028.github.io/jy-serai-conference/"><link rel="icon" href="icon.png">
+<meta property="og:type" content="website"><meta property="og:url" content="https://falloundiaye7028.github.io/jy-serai-conference/"><meta property="og:title" content="J’y serai – Grande Conférence"><meta property="og:description" content="Ajoutez votre photo et partagez votre visuel. Dimanche 3 janvier 2027, à partir de 21h."><meta property="og:image" content="https://falloundiaye7028.github.io/jy-serai-conference/partage.jpg?v=2"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <style>@font-face{font-family:Cinzel;font-weight:800;src:url(cinzel.woff2)}@font-face{font-family:Inter;font-weight:500;src:url(inter500.woff2)}@font-face{font-family:Inter;font-weight:700;src:url(inter700.woff2)}</style>
 <style>
 :root{color-scheme:dark;--bg:#241505;--deep:#0e0804;--gold:#f0c566;--ink:#fff6e0;--red:#b51d28}
@@ -36,7 +36,7 @@ canvas{display:block;width:100%;height:auto;border-radius:14px;box-shadow:0 20px
 #res p{margin:0;max-width:32em}
 </style>
 <main>
-<header><h1>J’y serai</h1><p>Mettez votre photo sur l’affiche de la Grande Conférence et partagez-la. Vendredi 1<sup>er</sup> janvier 2027, à partir de 21h.</p></header>
+<header><h1>J’y serai</h1><p>Mettez votre photo sur l’affiche de la Grande Conférence et partagez-la. Dimanche 3 janvier 2027, à partir de 21h.</p></header>
 <div class="stage"><canvas id="cv" width="1080" height="1350" role="img" aria-label="Aperçu de votre visuel J’y serai"></canvas><button id="arch" type="button" aria-label="Choisir ou déplacer votre photo"></button></div>
 <section class="panel" aria-label="Réglages">
 <div><input id="file" type="file" accept="image/*"><label class="btn main" for="file" id="pick">Choisir ma photo</label></div>
@@ -52,7 +52,7 @@ canvas{display:block;width:100%;height:auto;border-radius:14px;box-shadow:0 20px
 {
 const $=i=>document.getElementById(i),cv=$('cv'),c=cv.getContext('2d');
 // zones de l'arche dans chaque cadre (px)
-const F={f45:{src:'cadre-45.webp',h:1350,a:[26,204,334,690]},f916:{src:'cadre-916.webp',h:1920,a:[26,328,334,790]}};
+const F={f45:{src:'cadre-45.webp?v=2',h:1350,a:[26,204,334,690]},f916:{src:'cadre-916.webp?v=2',h:1920,a:[26,328,334,790]}};
 let S={f:'f45',z:1,x:0,y:0,pic:null},pic=null;
 const load=s=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=s});
 for(const k in F)F[k].ready=load(F[k].src).then(i=>{F[k].img=i;draw()}).catch(()=>fail('Le cadre ne s’est pas chargé. Rechargez la page.'));
